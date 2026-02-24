@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Question</title>
+    <script>
+        function toggleMCQ() {
+            let type = document.getElementById("question_type").value;
+            document.getElementById("mcq").style.display =
+                type === "MCQ" ? "block" : "none";
+        }
+    </script>
+</head>
+<body>
+
+<h2>Add Question – {{ test.title }}</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Question</label><br>
+    <textarea name="question" required></textarea><br><br>
+
+    <label>Question Type</label><br>
+    <select name="question_type" id="question_type" onchange="toggleMCQ()">
+        <option value="MCQ">MCQ</option>
+        <option value="SUB">Subjective</option>
+    </select><br><br>
+
+    <div id="mcq">
+        <input name="option_a" placeholder="Option A"><br>
+        <input name="option_b" placeholder="Option B"><br>
+        <input name="option_c" placeholder="Option C"><br>
+        <input name="option_d" placeholder="Option D"><br><br>
+
+        <label>Correct Answer (A/B/C/D)</label><br>
+        <input name="correct_answer"><br><br>
+    </div>
+
+    <button type="submit">Save Question</button>
+</form>
+
+</body>
+</html>

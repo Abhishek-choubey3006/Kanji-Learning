@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ school.name }} | Classes</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+  <h2>🏫 Classes – {{ school.name }}</h2>
+
+  {% if classes %}
+  <table class="table table-bordered table-hover mt-3">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>Class Name</th>
+        <th>Max Students</th>
+        <th>Current Students</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for classroom in classes %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ classroom.name }}</td>
+        <td>{{ classroom.max_students }}</td>
+        <td>{{ classroom.student_count }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="text-muted mt-3">No classes created yet.</p>
+  {% endif %}
+
+  <a href="{% url 'dashboard' %}" class="btn btn-secondary mt-3">⬅ Back to Dashboard</a>
+</div>
+
+</body>
+</html>

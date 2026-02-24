@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ test.title }}</title>
+
+    <script>
+        let time = {{ test.duration }} * 60;
+
+        function startTimer() {
+            let timer = setInterval(function () {
+                let minutes = Math.floor(time / 60);
+                let seconds = time % 60;
+
+                document.getElementById("timer").innerHTML =
+                    minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+
+                time--;
+
+                if (time < 0) {
+                    clearInterval(timer);
+                    document.getElementById("testForm").submit();
+                }
+            }, 1000);
+        }
+
+        window.onload = startTimer;
+    </script>
+
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .timer { color: red; font-size: 20px; font-weight: bold; }
+        .question { margin-bottom: 20px; }
+    </style>
+</head>
+
+<body>
+
+<h2>{{ test.title }}</h2>
+<div class="timer">Time Left: <span id="timer"></span></div>
+
+<form method="post" id="testForm">
+    {% csrf_token %}
+
+    {% for q in questions %}
+    <div class="question">
+        <p><b>{{ forloop.counter }}. {{ q.question }}</b></p>
+
+        {% if q.question_type == "MCQ" %}
+            <input type="radio" name="{{ q.id }}" value="A"> {{ q.option_a }} <br>
+            <input type="radio" name="{{ q.id }}" value="B"> {{ q.option_b }} <br>
+            <input type="radio" name="{{ q.id }}" value="C"> {{ q.option_c }} <br>
+            <input type="radio" name="{{ q.id }}" value="D"> {{ q.option_d }} <br>
+        {% else %}
+            <textarea name="{{ q.id }}" rows="3" cols="50"></textarea>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    <button type="submit">Submit Test</button>
+</form>
+
+</body>
+</html>
+
+
+<h2>{{ test.title }}</h2>
+
+<form method="post">
+  {% csrf_token %}
+
+  {% for q in questions %}
+    <div style="margin-bottom:20px;">
+      <p><strong>{{ forloop.counter }}. {{ q.question }}</strong></p>
+
+      {% if q.question_type == "MCQ" %}
+        <label><input type="radio" name="{{ q.id }}" value="A"> {{ q.option_a }}</label><br>
+        <label><input type="radio" name="{{ q.id }}" value="B"> {{ q.option_b }}</label><br>
+        <label><input type="radio" name="{{ q.id }}" value="C"> {{ q.option_c }}</label><br>
+        <label><input type="radio" name="{{ q.id }}" value="D"> {{ q.option_d }}</label>
+      {% else %}
+        <textarea name="{{ q.id }}" rows="4" cols="50"></textarea>
+      {% endif %}
+    </div>
+  {% endfor %}
+
+  <button type="submit" class="btn btn-success">
+    Submit Test
+  </button>
+</form>
